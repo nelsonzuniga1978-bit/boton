@@ -264,12 +264,12 @@ function haptic(p){if(navigator.vibrate){navigator.vibrate(p);return}
     const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');hapLabel.appendChild(i);document.body.appendChild(hapLabel)}
     const n=Array.isArray(p)?Math.ceil(p.length/2):1;for(let k=0;k<n;k++)setTimeout(()=>hapLabel.click(),k*60)}catch(_){}}
 /* chicharra de concurso: zumbido plano y áspero */
-/* chicharra suave para la Predicción abierta: zumbido grave y redondeado */
-function softBuzz(){const v=(S.buzzVol??35)/100,dur=.24,a=ctx(),t=a.currentTime,m=a.createGain(),f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=950;f.Q.value=.5;
-  m.gain.setValueAtTime(0,t);m.gain.linearRampToValueAtTime(.22*v,t+.018);m.gain.setValueAtTime(.22*v,t+dur-.07);m.gain.linearRampToValueAtTime(0,t+dur);
+/* chicharra de concurso clásica, pero más baja y sin agudos chillones (Predicción abierta) */
+function softBuzz(){const v=(S.buzzVol??35)/100,dur=.32,a=ctx(),t=a.currentTime,m=a.createGain(),f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=1500;f.Q.value=.6;
+  const pk=.42*v;m.gain.setValueAtTime(0,t);m.gain.linearRampToValueAtTime(pk,t+.01);m.gain.setValueAtTime(pk,t+dur-.05);m.gain.linearRampToValueAtTime(0,t+dur);
   f.connect(m);m.connect(a.destination);
-  [[150,'triangle',.6],[151.5,'triangle',.4],[75,'square',.12],[300,'sine',.12]].forEach(([fr,ty,g])=>{const o=a.createOscillator(),q=a.createGain();o.type=ty;o.frequency.value=fr;q.gain.value=g;o.connect(q);q.connect(f);o.start(t);o.stop(t+dur+.02)});
-  const lfo=a.createOscillator(),lg=a.createGain();lfo.frequency.value=24;lg.gain.value=.05*v;lfo.connect(lg);lg.connect(m.gain);lfo.start(t);lfo.stop(t+dur)}
+  [[118,'sawtooth',.5],[123.5,'square',.3],[236,'square',.1]].forEach(([fr,ty,g])=>{const o=a.createOscillator(),q=a.createGain();o.type=ty;o.frequency.value=fr;q.gain.value=g;o.connect(q);q.connect(f);o.start(t);o.stop(t+dur+.02)});
+  const lfo=a.createOscillator(),lg=a.createGain();lfo.frequency.value=31;lg.gain.value=.1*pk;lfo.connect(lg);lg.connect(m.gain);lfo.start(t);lfo.stop(t+dur)}
 function buzz(dur=.85){const a=ctx(),t=a.currentTime,m=a.createGain(),f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=2200;f.Q.value=.7;
   m.gain.setValueAtTime(0,t);m.gain.linearRampToValueAtTime(.42,t+.012);m.gain.setValueAtTime(.42,t+dur-.06);m.gain.linearRampToValueAtTime(0,t+dur);
   f.connect(m);m.connect(a.destination);
