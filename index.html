@@ -334,7 +334,7 @@ function inHole(x,y){const g=geo();return Math.hypot(x-g.cx,y-g.cy)<g.R*.9}
 
 /* girar la tapa */
 let tw=null,lastTick=0;
-function twistStart(e){const g=geo();tw={last:Math.atan2(e.clientY-g.cy,e.clientX-g.cx)};capRot.style.transition='none'}
+function twistStart(e){const g=geo();tw={last:Math.atan2(e.clientY-g.cy,e.clientX-g.cx),sx:e.clientX,sy:e.clientY,t0:performance.now(),a0:angle};capRot.style.transition='none'}
 function twistMove(e){
   const g=geo(),dx=e.clientX-g.cx,dy=e.clientY-g.cy;if(Math.hypot(dx,dy)<g.R*.12)return;
   const a=Math.atan2(dy,dx);let d=a-tw.last;if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;tw.last=a;
@@ -395,7 +395,10 @@ stage.addEventListener('pointerdown',e=>{
   }
 });
 stage.addEventListener('pointermove',e=>{if(tw)twistMove(e);capMoveTo(e);foldMove(e)});
-['pointerup','pointercancel'].forEach(t=>stage.addEventListener(t,e=>{touches.delete(e.pointerId);tw=null;capEnd(e);foldEnd(e)}));
+function redTap(e){if(!tw||e.type!=='pointerup'||S.mode!=='abierta'||!stopped||state!=='armado')return;
+  const moved=Math.hypot(e.clientX-tw.sx,e.clientY-tw.sy),turned=Math.abs(angle-tw.a0);
+  if(moved<12&&turned<6&&performance.now()-tw.t0<450){dome.classList.add('press','flash');setTimeout(()=>dome.classList.remove('press','flash'),160);haptic([25,40,25]);buzz(.85)}}
+['pointerup','pointercancel'].forEach(t=>stage.addEventListener(t,e=>{touches.delete(e.pointerId);redTap(e);tw=null;capEnd(e);foldEnd(e)}));
 
 /* agitar */
 let shakeOn=false;
