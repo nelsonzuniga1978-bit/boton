@@ -209,7 +209,7 @@ input[type=range]{width:100%;accent-color:#3fbf7f}
   <div class="box">
     <div class="row"><button class="mini" id="reset">Reiniciar el botón</button><button class="mini" id="fs">Pantalla completa</button></div>
   </div>
-  <p class="note">Durante la rutina: toca dos veces la caja abierta para que vuelva la tapa. Las teclas de volumen no se pueden leer desde una web; usa el toque en pantalla o el agitado.</p>
+  <p class="note">Cuando el naipe sale y la caja queda vacía, la app queda bloqueada: para volver a empezar pon 3 dedos en la madera de arriba (la segunda vez abre estos ajustes). Las teclas de volumen no se pueden leer desde una web; usa el toque en pantalla o el agitado.</p>
 </div>
 
 <script>
@@ -350,7 +350,7 @@ stage.addEventListener('pointerdown',e=>{
   hideHint();ctx();try{stage.setPointerCapture(e.pointerId)}catch(_){}
   const topZone=inTop(e.clientY);
   touches.set(e.pointerId,e.clientY);
-  if(touches.size>=3&&[...touches.values()].every(inTop)){touches.clear();openSheet();return}
+  if(touches.size>=3&&[...touches.values()].every(inTop)){touches.clear();if(state==='vacio'||state==='cayendo'){reset();haptic(20)}else openSheet();return}
   if(touches.size>1)return;
   const x=e.clientX,y=e.clientY;
   if(state==='boton'){if(inCap(x,y))press();else if(S.scrTap&&!topZone)arm()}
@@ -359,7 +359,6 @@ stage.addEventListener('pointerdown',e=>{
   else if(state==='abierto'||state==='vacio'){
     const fr=fold.getBoundingClientRect(),onFold=state==='abierto'&&x>fr.left-14&&x<fr.right+14&&y>fr.top-14&&y<fr.bottom+14;
     if(onFold)foldStart(e);
-    else if(inHole(x,y)){const n=Date.now();if(n-lastOpenTap<380)reset();lastOpenTap=n}
   }
 });
 stage.addEventListener('pointermove',e=>{if(tw)twistMove(e);capMoveTo(e);foldMove(e)});
