@@ -322,7 +322,7 @@ function press(x,y){
   if(S.mode==='abierta'){
     dome.classList.add('press');setTimeout(()=>dome.classList.remove('press'),110);
     const g=geo(),upper=y<g.cy,stop=(S.zone==='arriba')===upper;
-    if(stop){stopped=true;state='armado';applyLook();dome.classList.add('flash');setTimeout(()=>dome.classList.remove('flash'),220);haptic([25,40,25]);buzz(.85);return}
+    if(stop){stopped=true;state='armado';applyLook();dome.classList.add('flash');setTimeout(()=>dome.classList.remove('flash'),220);haptic([25,40,25]);buzz(.3);return}
     haptic(12);playBell();dome.classList.add('flash');setTimeout(()=>dome.classList.remove('flash'),160);return}
   clicks++;dome.classList.add('press');setTimeout(()=>dome.classList.remove('press'),110);
   if(S.secret>0&&clicks>=S.secret){arm();return}
@@ -397,7 +397,7 @@ stage.addEventListener('pointerdown',e=>{
 stage.addEventListener('pointermove',e=>{if(tw)twistMove(e);capMoveTo(e);foldMove(e)});
 function redTap(e){if(!tw||e.type!=='pointerup'||S.mode!=='abierta'||!stopped||state!=='armado')return;
   const moved=Math.hypot(e.clientX-tw.sx,e.clientY-tw.sy),turned=Math.abs(angle-tw.a0);
-  if(moved<12&&turned<6&&performance.now()-tw.t0<450){dome.classList.add('press','flash');setTimeout(()=>dome.classList.remove('press','flash'),160);haptic([25,40,25]);buzz(.85)}}
+  if(moved<12&&turned<6&&performance.now()-tw.t0<450){dome.classList.add('press','flash');setTimeout(()=>dome.classList.remove('press','flash'),160);haptic([25,40,25]);buzz(.3)}}
 ['pointerup','pointercancel'].forEach(t=>stage.addEventListener(t,e=>{touches.delete(e.pointerId);redTap(e);tw=null;capEnd(e);foldEnd(e)}));
 
 /* agitar */
