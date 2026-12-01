@@ -72,13 +72,6 @@ body{font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#
   background:center/contain no-repeat;filter:drop-shadow(3px 6px 6px rgba(0,0,0,.6))}
 #fold{will-change:transform}
 #wrap.sizing #capMove{visibility:hidden}
-/* predicción abierta: tapa de vidrio */
-#wrap.open .knurl{-webkit-mask:radial-gradient(circle closest-side,transparent 91.5%,#000 92.5%);mask:radial-gradient(circle closest-side,transparent 91.5%,#000 92.5%)}
-#wrap.open .dome{background:radial-gradient(circle at 50% 36%,color-mix(in srgb,var(--btn) 14%,rgba(255,255,255,.12)) 0%,color-mix(in srgb,var(--btn) 30%,transparent) 45%,color-mix(in srgb,var(--btn) 68%,rgba(0,0,0,.5)) 100%);
-  box-shadow:0 6px 0 color-mix(in srgb,var(--btn),#000 55%),0 10px 18px rgba(0,0,0,.35),inset 0 -12px 26px color-mix(in srgb,var(--btn),#000 40%),inset 0 10px 18px rgba(255,255,255,.35),inset 0 0 0 2px rgba(255,255,255,.18);
-  transition:background .12s,box-shadow .12s,transform .09s}
-#wrap.open .dome.off .lights{opacity:.45}
-#wrap.open .lights{opacity:.8}
 #wrap.open .fold{width:var(--fw,44%)}
 #wrap.sizing #fold{opacity:1!important;filter:drop-shadow(3px 6px 6px rgba(0,0,0,.6))!important;transition:none!important;
   transform:translate(-50%,-50%) rotate(var(--r,-10deg))!important}
@@ -158,7 +151,7 @@ input[type=range]{width:100%;accent-color:#3fbf7f}
     <div id="openOpts">
       <p class="sub" style="margin-top:12px">Mitad del botón que detiene (rojo + chicharra)</p>
       <div class="row" id="zones"></div>
-      <p class="sub" style="margin-top:12px">Carta de la predicción (doblada en 4, a la vista bajo el vidrio)</p>
+      <p class="sub" style="margin-top:12px">Carta de la predicción (aparece doblada en 4 al abrir la tapa)</p>
       <div class="cardprev"><div class="fold" id="prevPred"></div></div>
       <div class="row"><button class="mini" id="predDef">3♥ (por defecto)</button><button class="mini" id="predUp">Subir foto de otra carta</button></div>
       <input type="file" id="predFile" accept="image/*" hidden>
@@ -420,7 +413,7 @@ const secretTxt=()=>S.secret?`Toque número ${S.secret}`:'Sin toque fijo (usa la
 const turnsTxt=()=>S.turns>=360?`${(S.turns/360).toFixed(2).replace(/\.?0+$/,'')} vuelta${S.turns>360?'s':''} (${S.turns}°)`:`${S.turns}°`;
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 const MAIN=[['campana','Campana de mesa','ding agudo y limpio'],['campanagrande','Campana grande','tañido de campanario'],['gong','Gong','golpe grave que vibra largo']];
-const MODES={normal:['Normal','Botón con campana; en el toque secreto la tapa se desenrosca y aparece el naipe doblado boca abajo.'],abierta:['Predicción abierta','Tapa de vidrio azul con la predicción a la vista. La mitad normal ilumina azul y suena; la mitad de stop se vuelve roja con chicharra. Después puedes desenroscar la tapa y sacar la carta. 3 dedos arriba reinicia.']};
+const MODES={normal:['Normal','Botón con campana; en el toque secreto la tapa se desenrosca y aparece el naipe doblado boca abajo.'],abierta:['Predicción abierta','Botón azul. La mitad normal ilumina y suena; la mitad de stop lo vuelve rojo con chicharra. Después del stop desenroscas la tapa y aparece la carta de la predicción doblada en 4. 3 dedos arriba reinicia.']};
 function renderSheet(){
   $('#modes').innerHTML=Object.keys(MODES).map(k=>`<button class="mini ${k===S.mode?'on':''}" data-mode="${k}">${MODES[k][0]}</button>`).join('');
   $('#modeTxt').textContent=MODES[S.mode][1];$('#openOpts').style.display=S.mode==='abierta'?'':'none';
