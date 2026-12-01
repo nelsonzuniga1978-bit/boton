@@ -71,6 +71,7 @@ body{font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#
 .fold{position:absolute;width:var(--fw,44%);aspect-ratio:420/559;left:50%;top:52%;transform:translate(calc(-50% + var(--x,0px)),calc(-50% + var(--y,0px))) rotate(var(--r,-10deg));
   background:center/contain no-repeat;filter:drop-shadow(3px 6px 6px rgba(0,0,0,.6))}
 #fold{will-change:transform}
+#wrap{visibility:hidden}html.ready #wrap{visibility:visible}
 #wrap.sizing #capMove{visibility:hidden}
 #wrap.open .fold{width:var(--fw,44%)}
 #wrap.sizing #fold{opacity:1!important;filter:drop-shadow(3px 6px 6px rgba(0,0,0,.6))!important;transition:none!important;
@@ -304,11 +305,14 @@ function applyLook(){const op=S.mode==='abierta';wrap.style.setProperty('--fw',S
 /* ---------- estados: boton → armado → suelto → abierto → vacio ---------- */
 const dome=$('#dome'),capMove=$('#capMove'),capRot=$('#capRot'),wrap=$('#wrap'),fold=$('#fold');
 let state='boton',clicks=0,angle=0;
-function reset(){
+function reset(anim=true){
   state='boton';clicks=0;angle=0;slotIdx=0;stopped=false;applyLook();
   dome.className='dome';capRot.className='';capRot.style.transform='';
-  capMove.style.transition='none';capMove.style.transform='translate(0,0) scale(1.15)';capMove.style.opacity='0';
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{capMove.style.transition='transform .3s ease,opacity .3s';capMove.style.transform='';capMove.style.opacity=''}));
+  capMove.style.transition='none';
+  if(anim){fold.style.visibility='hidden';capMove.style.transform='translate(0,0) scale(1.15)';capMove.style.opacity='0';
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{capMove.style.transition='transform .3s ease,opacity .3s';capMove.style.transform='';capMove.style.opacity=''}));
+    setTimeout(()=>{fold.style.visibility=''},380)}
+  else{capMove.style.transform='';capMove.style.opacity='';fold.style.visibility=''}
   stopGlide();fold.className='fold';fold.style.opacity='';fold.style.setProperty('--x','0px');fold.style.setProperty('--y','0px');fold.style.setProperty('--r',(Math.random()*18-14).toFixed(1)+'deg');
 }
 function arm(){if(state!=='boton')return;state='armado';dome.classList.add('off')}
@@ -537,7 +541,7 @@ function foldFace(im){
   g.restore();
   let out=c.toDataURL('image/webp',.86);if(!out.startsWith('data:image/webp'))out=c.toDataURL('image/png');return out}
 
-applyLook();reset();
+applyLook();reset(false);document.documentElement.classList.add('ready');
 }
 </script>
 </body>
